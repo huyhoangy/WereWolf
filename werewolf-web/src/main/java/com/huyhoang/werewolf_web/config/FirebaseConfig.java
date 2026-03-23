@@ -8,7 +8,9 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ClassPathResource; // Thêm import này
 
 import java.io.InputStream; // Đổi từ FileInputStream sang InputStream
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 
 @Configuration
 public class FirebaseConfig {
@@ -16,9 +18,17 @@ public class FirebaseConfig {
     @PostConstruct
     public void initializeFirebase() {
         try {
-            // SỬA TẠI ĐÂY: Dùng ClassPathResource để Spring tự tìm file trong resources
-            ClassPathResource resource = new ClassPathResource("serviceAccountKey.json");
-            InputStream serviceAccount = resource.getInputStream();
+            InputStream serviceAccount;
+            String firebaseCreds = System.getenv("FIREBASE_CREDENTIALS");
+            
+            if (firebaseCreds != null && !firebaseCreds.trim().isEmpty()) {
+                // Đọc từ biến môi trường (trên Server Render)
+                serviceAccount = new ByteArrayInputStream(firebaseCreds.getBytes(StandardCharsets.UTF_8));
+            } else {
+                // Đọc từ file cục bộ (khi Code ở máy tính)
+                ClassPathResource resource = new ClassPathResource("serviceAccountKey.json");
+                serviceAccount = resource.getInputStream();
+            }
 
             FirebaseOptions options = FirebaseOptions.builder()
                 .setCredentials(GoogleCredentials.fromStream(serviceAccount))
