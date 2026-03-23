@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Werewolf Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="auth-container" class="container">
+    <h2>🐺 Werewolf Login</h2>
+    <div style="margin-bottom: 10px;">
+        <input type="email" id="email" placeholder="Email (vd: abc@abc.com)">
+    </div>
+    <div style="margin-bottom: 20px;">
+        <input type="password" id="password" placeholder="Mật khẩu (ít nhất 6 ký tự)">
+    </div>
+    <button onclick="login()">Đăng Nhập</button>
+    <button onclick="register()" style="background: #333;">Đăng Ký</button>
+</div>
+
+<div id="lobby-container" class="container" style="display: none;">
+    <h2>Sảnh Chờ</h2>
+    <p>Xin chào, <b><span id="lobbyName"></span></b>!</p>
+    <div style="margin: 30px 0;">
+        <button onclick="createRoom()" style="padding: 15px; font-size: 1.1em;">Tạo Phòng Mới</button>
+    </div>
+    <div style="margin: 20px 0; border-top: 1px solid #555; padding-top: 20px;">
+        <input type="text" id="roomInput" placeholder="Nhập mã phòng...">
+        <button onclick="joinRoom()">Vào Phòng</button>
+    </div>
+    <button onclick="logout()" style="margin-top: 20px; background: #666;">Đăng Xuất</button>
+</div>
+
+<div id="game-container" style="display: none;">
+    <h3 style="color: #ffaa00; font-family: monospace;">Mã phòng: <span id="roomCodeDisplay"></span></h3>
+    <button onclick="startGame()" style="background: #4caf50; margin-bottom: 15px; padding: 10px 20px; font-size: 1.1em; border-radius: 5px; box-shadow: 0 0 10px #4caf50; border: none; color: white; cursor: pointer;">▶️ Bắt Đầu Game</button>
+    <button onclick="backToLobby()" style="background: #555; margin-bottom: 15px; margin-left: 10px; padding: 10px 20px; font-size: 1.1em; border-radius: 5px; border: none; color: white; cursor: pointer;">Quay Lại Sảnh</button>
+    <h1 id="timerDisplay">⏱️ --s</h1>
+    <div id="status">Đang kết nối...</div>
+    
+    <div id="newsLog" style="margin: 0 auto; max-width: 600px; font-weight: bold; font-size: 1.2em; color: #ff4d4d; padding: 10px; border: 1px solid currentColor; border-radius: 8px; margin-bottom: 20px;">
+        Chào mừng đến với Ma Sói!
+    </div>
+    
+    <div id="playerList" class="player-container"></div>
+
+    <div class="chat-container">
+        <div class="chat-box" id="globalChatBox">
+            <h3>💬 Làng (Chat chung)</h3>
+            <div id="globalChatLog" class="log-box"></div>
+            <div style="margin-top: 5px;">
+                <input type="text" id="globalChatInput" placeholder="Nhắn tin...">
+                <button onclick="sendChat(false)">Gửi</button>
+            </div>
+        </div>
+        <div class="chat-box" id="wolfChatBox" style="display: none;">
+            <h3 style="color: red;">🐺 Kênh Mật Sói</h3>
+            <div id="wolfChatLog" class="log-box"></div>
+            <div style="margin-top: 5px;">
+                <input type="text" id="wolfChatInput" placeholder="Sói hú...">
+                <button style="background: red;" onclick="sendChat(true)">Hú</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="app.js"></script>
+    
+</body>
+</html>
